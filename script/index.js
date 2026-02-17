@@ -2,8 +2,6 @@ const loadTrendingProducts = async () => {
   const url = "https://fakestoreapi.com/products";
   const res = await fetch(url);
   const data = await res.json();
-
-  // Sort by rating (highest first)
   const topRated = data
     .sort((a, b) => b.rating.rate - a.rating.rate)
     .slice(0, 3);
@@ -14,7 +12,7 @@ const displayTrendingProducts = (products) => {
   const container = document.getElementById("trending-container");
   container.innerHTML = "";
 
-  products.forEach(product => {
+  products.forEach((product) => {
     container.innerHTML += `
   <div class="bg-white rounded-xl shadow-sm hover:shadow-lg transition duration-300 p-6 flex flex-col">
 
@@ -64,8 +62,6 @@ const displayTrendingProducts = (products) => {
 
   </div>
 `;
-
-  
   });
 };
 loadTrendingProducts();
